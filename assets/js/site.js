@@ -170,6 +170,10 @@
   $$(".yt[data-id]").forEach(function (el) {
     function play() {
       if (el.querySelector("iframe")) return;
+      if (!window.SitePrivacy || !window.SitePrivacy.allowed("external")) {
+        if (window.SitePrivacy) window.SitePrivacy.open();
+        return;
+      }
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + el.dataset.id + "?autoplay=1&rel=0";
       f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
